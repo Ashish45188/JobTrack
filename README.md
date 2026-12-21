@@ -1,4 +1,4 @@
-﻿# JobTrack â€“ Job Application Tracker
+# JobTrack – Job Application Tracker
 
 A MERN stack web application that helps job seekers organize, manage, and track their job applications in one place.
 
@@ -35,42 +35,46 @@ The main goal is to make the job application tracking process simple, organized,
 
 ## Project Architecture
 
-```text
+
 JobTrack/
-â”‚
-â”œâ”€â”€ client/
-â”‚   â”œâ”€â”€ public/
-â”‚   â”œâ”€â”€ src/
-â”‚   â”‚   â”œâ”€â”€ assets/
-â”‚   â”‚   â”œâ”€â”€ App.jsx
-â”‚   â”‚   â”œâ”€â”€ App.css
-â”‚   â”‚   â”œâ”€â”€ api.js
-â”‚   â”‚   â”œâ”€â”€ index.css
-â”‚   â”‚   â””â”€â”€ main.jsx
-â”‚   â”œâ”€â”€ .env.example
-â”‚   â””â”€â”€ package.json
-â”‚
-â”œâ”€â”€ server/
-â”‚   â”œâ”€â”€ config/
-â”‚   â”‚   â”œâ”€â”€ auth.js
-â”‚   â”‚   â””â”€â”€ db.js
-â”‚   â”œâ”€â”€ middleware/
-â”‚   â”‚   â””â”€â”€ requireAuth.js
-â”‚   â”œâ”€â”€ models/
-â”‚   â”‚   â”œâ”€â”€ Application.js
-â”‚   â”‚   â””â”€â”€ User.js
-â”‚   â”œâ”€â”€ routes/
-â”‚   â”‚   â”œâ”€â”€ applicationRoutes.js
-â”‚   â”‚   â””â”€â”€ authRoutes.js
-â”‚   â”œâ”€â”€ test/
-â”‚   â”‚   â””â”€â”€ models.test.js
-â”‚   â”œâ”€â”€ .env.example
-â”‚   â”œâ”€â”€ package.json
-â”‚   â””â”€â”€ server.js
-â”‚
-â”œâ”€â”€ .gitignore
-â””â”€â”€ README.md
-```
+├── client/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── api.js
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── .env.example
+│   └── package.json
+│
+├── server/
+│   ├── config/
+│   │   ├── auth.js
+│   │   └── db.js
+│   ├── middleware/
+│   │   └── requireAuth.js
+│   ├── models/
+│   │   ├── Application.js
+│   │   └── User.js
+│   ├── routes/
+│   │   ├── applicationRoutes.js
+│   │   └── authRoutes.js
+│   ├── test/
+│   │   └── models.test.js
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
+│
+├── project-images/
+│   ├── dashboard.png
+│   ├── applications.png
+│   └── analytics.png
+│
+├── .gitignore
+└── README.md
+
 
 ## Installation and Setup
 
@@ -200,7 +204,7 @@ Project Repository: [JobTrack](https://github.com/Ashish45188/JobTrack)
 
 ---
 
-*JobTrack â€“ Organize your applications. Track your progress. Move closer to your next opportunity.*
+*JobTrack – Organize your applications. Track your progress. Move closer to your next opportunity.*
 
 ## Screenshots
 
@@ -208,7 +212,7 @@ Project Repository: [JobTrack](https://github.com/Ashish45188/JobTrack)
 ![JobTrack Dashboard](project-images/dashboard.png)
 
 ### Applications
-![Job Applications](project-images/applications.png)
+![JobTrack Applications](project-images/applications.png)
 
 ### Analytics
 ![JobTrack Analytics](project-images/analytics.png)
