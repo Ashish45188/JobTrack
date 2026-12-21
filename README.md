@@ -201,3 +201,14 @@ Project Repository: [JobTrack](https://github.com/Ashish45188/JobTrack)
 ---
 
 *JobTrack – Organize your applications. Track your progress. Move closer to your next opportunity.*
+
+## Screenshots
+
+### Dashboard
+![JobTrack Dashboard](screenshots/Screenshot%202026-12-21%20155146.png)
+
+### Applications
+![Job Applications](screenshots/Screenshot%202026-12-21%20155220.png)
+
+### Analytics
+![JobTrack Analytics](screenshots/Screenshot%202026-12-21%20155322.png)
