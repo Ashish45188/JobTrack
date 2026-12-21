@@ -36,6 +36,7 @@ The main goal is to make the job application tracking process simple, organized,
 ## Project Architecture
 
 
+```text
 JobTrack/
 ├── client/
 │   ├── public/
@@ -48,7 +49,6 @@ JobTrack/
 │   │   └── main.jsx
 │   ├── .env.example
 │   └── package.json
-│
 ├── server/
 │   ├── config/
 │   │   ├── auth.js
@@ -66,14 +66,14 @@ JobTrack/
 │   ├── .env.example
 │   ├── package.json
 │   └── server.js
-│
 ├── project-images/
 │   ├── dashboard.png
 │   ├── applications.png
 │   └── analytics.png
-│
 ├── .gitignore
 └── README.md
+```
+
 
 
 ## Installation and Setup
