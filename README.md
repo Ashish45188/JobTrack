@@ -1,34 +1,39 @@
-# JobTrack – Job Application Tracking System
+# JobTrack – Job Application Tracker
 
-JobTrack is a MERN stack web application designed to help users manage and track their job applications in one place.
+A MERN stack web application that helps job seekers organize, manage, and track their job applications in one place.
 
-It allows users to maintain application records, update application statuses, monitor progress through a dashboard, and store application data in MongoDB.
+## Overview
+
+JobTrack is a job application management system developed using MongoDB, Express.js, React.js, and Node.js. It allows users to maintain their job application records, monitor application statuses, and view an overview of their job search progress through a dashboard.
+
+The main goal is to make the job application tracking process simple, organized, and efficient.
 
 ## Features
 
-- Dashboard with application statistics.
-- Add new job applications.
-- View saved job applications.
-- Edit existing application details.
-- Delete job applications.
-- Track application statuses such as Applied, Interview, Offered and Rejected.
-- MongoDB database integration.
-- React-based user interface.
+- **Dashboard:** View an overview of job application statistics.
+- **Add Applications:** Create and save new job application records.
+- **View Applications:** Display saved job applications.
+- **Edit Applications:** Update existing application information.
+- **Delete Applications:** Remove application records.
+- **Status Tracking:** Track application progress, including Applied, Interview, Offered, and Rejected statuses.
+- **MongoDB Storage:** Store application information in MongoDB.
+- **REST API:** Communicate between the React frontend and Express backend.
+- **Environment Configuration:** Keep sensitive configuration values in environment variables.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| React.js | Frontend |
-| Vite | Frontend development server |
-| Node.js | Backend runtime |
+| React.js | Frontend user interface |
+| Vite | Frontend development and build tool |
+| Node.js | JavaScript runtime |
 | Express.js | Backend API |
 | MongoDB Atlas | Database |
-| Mongoose | MongoDB object modelling |
+| Mongoose | MongoDB object modeling |
 | JavaScript | Application development |
-| Git & GitHub | Version control |
+| Git & GitHub | Version control and source code hosting |
 
-## Project Structure
+## Project Architecture
 
 ```text
 JobTrack/
@@ -42,16 +47,26 @@ JobTrack/
 │   │   ├── api.js
 │   │   ├── index.css
 │   │   └── main.jsx
+│   ├── .env.example
 │   └── package.json
 │
 ├── server/
 │   ├── config/
+│   │   ├── auth.js
+│   │   └── db.js
 │   ├── middleware/
+│   │   └── requireAuth.js
 │   ├── models/
+│   │   ├── Application.js
+│   │   └── User.js
 │   ├── routes/
+│   │   ├── applicationRoutes.js
+│   │   └── authRoutes.js
 │   ├── test/
-│   ├── server.js
-│   └── package.json
+│   │   └── models.test.js
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
 │
 ├── .gitignore
 └── README.md
@@ -61,26 +76,30 @@ JobTrack/
 
 ### Prerequisites
 
-- Node.js
-- npm
-- MongoDB Atlas account
-- Git
+Make sure the following are installed:
 
-### 1. Clone the repository
+- Node.js and npm
+- MongoDB Atlas account or a MongoDB instance
+- Git
+- Visual Studio Code
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Ashish45188/JobTrack.git
 cd JobTrack
 ```
 
-### 2. Setup Backend
+### 2. Backend Setup
 
 ```bash
 cd server
 npm install
 ```
 
-Create a `.env` file using the provided `server/.env.example` and configure the required environment variables, including your MongoDB connection string and authentication secrets.
+Create a `.env` file using `.env.example` and configure the required environment variables, including your MongoDB connection URI and authentication secrets.
+
+Do not upload your `.env` file or database credentials to GitHub.
 
 Start the backend:
 
@@ -88,22 +107,18 @@ Start the backend:
 npm run dev
 ```
 
-Backend runs on:
+The backend runs on port `5000` by default.
 
-```text
-http://localhost:5000
-```
+### 3. Frontend Setup
 
-### 3. Setup Frontend
-
-Open another terminal:
+Open a separate terminal:
 
 ```bash
 cd client
 npm install
 ```
 
-Create the frontend environment file using `client/.env.example` and configure the required values.
+Create the frontend `.env` file using the provided `.env.example` and configure the backend API URL as required.
 
 Start the frontend:
 
@@ -111,7 +126,7 @@ Start the frontend:
 npm run dev
 ```
 
-Open the local URL displayed by Vite, usually:
+Open the local URL displayed by Vite in your terminal, usually:
 
 ```text
 http://localhost:5173
@@ -119,39 +134,61 @@ http://localhost:5173
 
 ## Database
 
-JobTrack uses MongoDB Atlas to store job application information.
+JobTrack uses MongoDB with Mongoose for database operations.
 
-Mongoose is used for database connectivity and data modelling.
+Application data is stored in MongoDB. The backend uses environment variables for database configuration.
 
-Sensitive database credentials are stored in environment variables and are not included in the public repository.
+## Testing and Verification
 
-## Testing
+The following application operations were manually checked during development:
 
-The following application workflows have been manually tested:
-
-- Creating a job application.
-- Saving application data in MongoDB.
+- Adding a job application.
+- Saving application information to MongoDB.
+- Retrieving saved applications.
 - Updating an existing application.
 - Deleting an application.
-- Checking dashboard statistics.
+- Checking dashboard statistics after application changes.
+- Starting the backend after establishing the MongoDB connection.
 
-## Screenshots and Demo
+Testing was performed locally during development.
 
-Screenshots and demonstration links will be added here.
+## Development Activities with Code0
 
-## AI Development Experience – Code0
+Code0 was used as a development assistant during the project. The following activities are based on the available development history.
 
-The Frigga Cloud Labs assessment requires the use of the Code0 VS Code Extension.
+### 1. Project Structure Review
+- **Task:** Reviewed the initial MERN project structure.
+- **Code0 Contribution:** Assessed the React/Vite starter and backend structure.
+- **Independent Verification:** Reviewed the current project files and compared them with the initial assessment.
+- **Outcome:** Identified the initial project scaffolding and pending application functionality.
 
-The following section will document 3–5 actual Code0-assisted development activities, the changes made, independent verification and final outcomes.
+### 2. Express API Setup
+- **Task:** Set up the initial Express backend.
+- **Code0 Contribution:** Helped implement CORS, Helmet, Morgan, JSON parsing, configurable port, and a health endpoint.
+- **Independent Verification:** Checked the backend locally.
+- **Outcome:** Established the initial Express API structure.
 
-*Only verified Code0 activities will be documented here.*
+### 3. MongoDB Connection Setup
+- **Task:** Implemented the Mongoose database connection and startup flow.
+- **Code0 Contribution:** Helped create the database connection module and configure server startup.
+- **Independent Verification:** Independently troubleshot DNS and authentication configuration and verified successful MongoDB connection.
+- **Outcome:** Successfully connected MongoDB and started the backend on port 5000.
 
-## Future Improvements
+### 4. Database Error Diagnostics
+- **Task:** Improved MongoDB connection error diagnostics.
+- **Code0 Contribution:** Helped improve error logging and check JavaScript syntax.
+- **Independent Verification:** Reviewed local backend output and configuration.
+- **Outcome:** Improved debugging information while avoiding exposure of database credentials.
 
-- Improve application validation and error handling.
-- Add further analytics and reporting.
-- Improve deployment and production configuration.
+Code suggestions were reviewed and the application was independently tested during development.
+
+## Known Limitations and Future Improvements
+
+- Add more comprehensive automated API and frontend tests.
+- Improve form validation and user feedback.
+- Add filtering and searching by company, role, and application status.
+- Add deployment and a live demo.
+- Improve responsive design and accessibility.
 
 ## Author
 
@@ -160,3 +197,7 @@ The following section will document 3–5 actual Code0-assisted development acti
 GitHub: [Ashish45188](https://github.com/Ashish45188)
 
 Project Repository: [JobTrack](https://github.com/Ashish45188/JobTrack)
+
+---
+
+*JobTrack – Organize your applications. Track your progress. Move closer to your next opportunity.*
